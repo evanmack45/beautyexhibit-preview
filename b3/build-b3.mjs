@@ -109,7 +109,7 @@ const html = `<!doctype html>
   <section class="all" id="all" aria-labelledby="all-h">
     <h2 id="all-h">The 16 paintings</h2>
     <p>All sixteen are public domain at the Art Institute of Chicago, and the museum releases these images under CC0. Each line links to its page there.</p>
-    <ul>${W.map((p) => `<li><a href="${p.link}">${esc(p.title)}</a>\u2060, ${esc(p.artist)}, ${esc(p.date)}</li>`).join('')}</ul>
+    <ul>${W.map((p) => `<li><a href="${p.link}">${esc(p.title)},</a> ${esc(p.artist)}, ${esc(p.date)}</li>`).join('')}</ul>
     <p>Your picks stay on this page. The share link stores your fifteen picks and nothing else.</p>
   </section>
 </main>
