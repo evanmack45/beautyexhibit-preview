@@ -32,7 +32,7 @@ h2 { font: 600 26px/1.15 var(--display); margin: 0; }
 .cap { padding: 6px 9px 8px; font-size: 13px; line-height: 1.3; }
 .cap .t { display: block; font: 600 15px/1.2 var(--display); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .cap .by { color: #5b4a3c; }
-.cap a { color: #8a2a1c; display: inline-block; min-height: 24px; line-height: 24px; }
+.cap a { color: #8a2a1c; display: inline-block; min-height: 24px; min-width: 24px; line-height: 24px; }
 .card.won { box-shadow: 0 0 0 4px var(--red), 0 12px 30px rgba(0,0,0,.5); transform: translateY(-3px); }
 .card.lost { opacity: .35; }
 .ctl { display: flex; align-items: center; gap: 14px; margin-top: 10px; }
