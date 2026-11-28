@@ -217,10 +217,10 @@ for (const f of readdirSync(join(here, 'src/brand'))) copyFileSync(join(here, 's
 for (const f of readdirSync(join(here, 'src/img'))) copyFileSync(join(here, 'src/img', f), join(out, 'img', f));
 copyFileSync(join(here, 'src/img/og.jpg'), join(out, 'og.jpg'));
 writeFileSync(join(out, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE}sitemap.xml\n`);
-writeFileSync(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${SITE}</loc></url><url><loc>${SITE}fashion-plates-by-decade/</loc></url></urlset>\n`);
+writeFileSync(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${SITE}</loc></url><url><loc>${SITE}fashion-plates-by-decade/</loc></url><url><loc>${SITE}painting-bracket/</loc><lastmod>2026-11-28</lastmod></url></urlset>\n`);
 writeFileSync(join(out, 'CNAME'), 'beautyexhibit.com\n');
 writeFileSync(join(out, '.nojekyll'), '');
 console.log(`built ${out}: ${images.length} images (${JSON.stringify(byLicense)}), per era ${perEra}, default seed ${DEFAULT_SEED}`);
 
-// B3 painting bracket preview (Dash brief /workspace/gizmo/b3/BRIEF.md). Writes only docs/painting-bracket-preview/.
+// B3 painting bracket (Dash brief /workspace/gizmo/b3/BRIEF.md). Writes docs/painting-bracket/ and a noindex redirect at docs/painting-bracket-preview/.
 if (existsSync(join(here, '../b3/build-b3.mjs'))) await import('../b3/build-b3.mjs');

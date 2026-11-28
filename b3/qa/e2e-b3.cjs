@@ -1,8 +1,8 @@
-// e2e for the B3 painting bracket. Usage: node e2e-b3.cjs [base]  (default https://beautyexhibit.com/painting-bracket-preview/)
+// e2e for the B3 painting bracket. Usage: node e2e-b3.cjs [base]  (default https://beautyexhibit.com/painting-bracket/)
 // Plays three full brackets (all lefts = the odd one, all rights, a mixed one), checks each champion against the pure logic,
 // the share image, Save image download, Copy link, link restore, malformed hashes, Back, keys, credits, meta and isolation.
 const { chromium } = require('/workspace/repos/ych-footer-ai-credit/node_modules/playwright');
-const base = (process.argv[2] || 'https://beautyexhibit.com/painting-bracket-preview/').replace(/[#?].*$/, '');
+const base = (process.argv[2] || 'https://beautyexhibit.com/painting-bracket/').replace(/[#?].*$/, '');
 const origin = new URL(base).origin;
 let pass = 0, fail = 0; const ok = (c, m) => { if (c) { pass++; console.log('PASS ', m); } else { fail++; console.log('FAIL ', m); } };
 (async () => {
@@ -58,11 +58,21 @@ let pass = 0, fail = 0; const ok = (c, m) => { if (c) { pass++; console.log('PAS
   await p.keyboard.press('ArrowRight'); await p.waitForTimeout(350);
   ok(await p.evaluate(() => document.querySelectorAll('#dots li.on').length === 3), 'Arrow key picks');
   const meta = await p.evaluate(() => ({ robots: document.querySelector('meta[name=robots]')?.content, canon: document.querySelector('link[rel=canonical]')?.href, og: document.querySelector('meta[property="og:image"]')?.content, sale: [...document.querySelectorAll('.foot a')].some((a) => /afternic/.test(a.href)), all: document.querySelectorAll('#all li a').length }));
-  ok(/noindex/.test(meta.robots) && meta.canon === 'https://beautyexhibit.com/painting-bracket/', 'noindex, canonical to the final URL');
+  ok((!meta.robots || !/noindex/.test(meta.robots)) && meta.canon === 'https://beautyexhibit.com/painting-bracket/' && meta.og === 'https://beautyexhibit.com/painting-bracket/og.jpg', 'live page is indexed, canonical and og:image point at /painting-bracket/');
   ok(meta.sale && meta.all === 16, 'for-sale footer and all 16 credits present');
   const ogr = await c.request.get(meta.og.replace('https://beautyexhibit.com', origin)); ok(ogr.ok() && /image\/jpeg/.test(ogr.headers()['content-type']), 'og:image resolves');
-  const sm = await (await c.request.get(origin + '/sitemap.xml')).text(); ok(!/painting-bracket/.test(sm), 'not in sitemap.xml');
+  const sm = await (await c.request.get(origin + '/sitemap.xml')).text(); ok(sm.includes('https://beautyexhibit.com/painting-bracket/') && /painting-bracket\/<\/loc><lastmod>/.test(sm) && !/painting-bracket-preview/.test(sm), 'sitemap lists /painting-bracket/ with lastmod and omits the preview');
   for (const u of ['/', '/fashion-plates-by-decade/']) { const t = await (await c.request.get(origin + u)).text(); ok(!/painting-bracket/.test(t), `${u} does not link to the bracket`); }
+    // Old preview #r= links must land on the live URL and restore the result.
+  { const picks = 'abbabaabbbaabab'; const champ = W[logic.resolve(picks).champion];
+    const p = await page(origin + '/painting-bracket-preview/#r=' + picks);
+    await p.waitForFunction(() => /\/painting-bracket\/?$/.test(location.pathname) && !/preview/.test(location.pathname), null, { timeout: 10000 }).catch(() => {});
+    await p.waitForFunction(() => document.body.dataset.result, null, { timeout: 15000 }).catch(() => {});
+    const got = await p.evaluate(() => ({ path: location.pathname, hash: location.hash, t: document.getElementById('champ-t')?.textContent, from: document.getElementById('from') && !document.getElementById('from').hidden, robots: document.querySelector('meta[name=robots]')?.content }));
+    ok(got.path.replace(/\/$/, '') === '/painting-bracket' && got.hash === '#r=' + picks && got.t === champ.title && got.from, 'preview #r= link redirects and restores the result ' + JSON.stringify(got));
+    const prev = await (await c.request.get(origin + '/painting-bracket-preview/')).text();
+    ok(/noindex/.test(prev) && /painting-bracket/.test(prev), 'preview document stays noindex and points at the live path');
+    await p.close(); }
   ok(foreign.length === 0, `no runtime requests leave ${origin} ${foreign.slice(0, 3).join(' ')}`);
   ok(errs.length === 0, `no page errors ${errs.join(' | ')}`);
   await b.close();

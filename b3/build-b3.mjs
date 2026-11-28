@@ -1,4 +1,5 @@
-// Builds the B3 painting bracket preview into ../docs/painting-bracket-preview/ from data/paintings.json (fetched once by fetch-aic.mjs).
+// Builds the B3 painting bracket into ../docs/painting-bracket/ from data/paintings.json (fetched once by fetch-aic.mjs).
+// Also writes a noindex hash-preserving redirect at ../docs/painting-bracket-preview/.
 // Called at the end of site-build/build.mjs so a B1 rebuild keeps it. Does not touch any B1 file.
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync, readdirSync, existsSync, rmSync } from 'fs';
 import { dirname, join } from 'path';
@@ -6,10 +7,11 @@ import { fileURLToPath } from 'url';
 import { mats } from './src/bracket.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
+export const LIVE = 'painting-bracket';
 export const PREVIEW = 'painting-bracket-preview';
 const FINAL = 'https://beautyexhibit.com/painting-bracket/';
 const AFTERNIC = 'https://www.afternic.com/domain/beautyexhibit.com';
-const out = join(here, '..', 'docs', PREVIEW);
+const out = join(here, '..', 'docs', LIVE);
 const data = JSON.parse(readFileSync(join(here, 'data/paintings.json'), 'utf8'));
 const { ids } = JSON.parse(readFileSync(join(here, 'picks.json'), 'utf8'));
 
@@ -41,7 +43,6 @@ const html = `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="${FINAL}">
 <title>Painting bracket: sixteen paintings, one keeper</title>
 <meta name="description" content="Sixteen public-domain paintings from the Art Institute of Chicago, two at a time. Keep one each time and end with your champion and a picture of your bracket.">
@@ -49,7 +50,7 @@ const html = `<!doctype html>
 <meta property="og:description" content="Sixteen paintings from the Art Institute of Chicago. Keep one of two, fifteen times.">
 <meta property="og:url" content="${FINAL}">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://beautyexhibit.com/${PREVIEW}/og.jpg">
+<meta property="og:image" content="${FINAL}og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Eight of the sixteen paintings in gold frames: The Bedroom, The Basket of Apples, Paris Street; Rainy Day, A Sunday on La Grande Jatte, Water Lilies, Stacks of Wheat, a Van Gogh self-portrait and Rembrandt's Old Man with a Gold Chain.">
@@ -129,4 +130,23 @@ writeFileSync(join(out, 'index.html'), html);
 for (const f of ['b3.css', 'b3.js', 'bracket.js']) copyFileSync(join(here, 'src', f), join(out, f));
 for (const f of readdirSync(join(here, 'img'))) copyFileSync(join(here, 'img', f), join(out, 'img', f));
 if (existsSync(join(here, 'og.jpg'))) copyFileSync(join(here, 'og.jpg'), join(out, 'og.jpg'));
-console.log(`built ${out}: 16 AIC works, canonical ${FINAL}, noindex`);
+
+const prev = join(here, '..', 'docs', PREVIEW);
+rmSync(prev, { recursive: true, force: true });
+mkdirSync(prev, { recursive: true });
+writeFileSync(join(prev, 'index.html'), `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="${FINAL}">
+<title>Painting bracket has moved</title>
+</head>
+<body>
+<p>This page has moved. <a id="go" href="/${LIVE}/">Continue to the painting bracket.</a></p>
+<script>var u="/${LIVE}/"+location.hash; document.getElementById("go").href=u; location.replace(u);</script>
+</body>
+</html>
+`);
+console.log(`built ${out}: 16 AIC works, canonical ${FINAL}; preview redirects and stays noindex`);
