@@ -51,7 +51,7 @@ const html = `<!doctype html>
 <meta property="og:image" content="${SITE}og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A Regency bonnet, a plumed lace hat and a 1920s cloche in a triangle above a lace fan and glove, hand-coloured on aged paper.">
+<meta property="og:image:alt" content="Beauty Exhibit: Beauty Year, guess when it was the look. Three empty gilt frames, one square, one oval and one arched, each holding a question mark above a year slider from 1790 to 1930, on cream.">
 <meta property="og:type" content="website">
 <script type="application/ld+json">${JSON.stringify(APP_LD)}</script>
 <link rel="preload" as="image" href="img/hero.webp" imagesrcset="img/hero-800.webp 800w, img/hero.webp 1280w, img/hero-1920.webp 1920w" imagesizes="100vw">
@@ -60,11 +60,16 @@ const html = `<!doctype html>
 <link rel="preload" href="fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="img/${first.id}.webp" as="image">
 <link rel="stylesheet" href="style.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='3' width='22' height='26' fill='%23c9a46a'/%3E%3Crect x='9' y='7' width='14' height='18' fill='%23c8203a'/%3E%3C/svg%3E">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="favicon-16.png" type="image/png" sizes="16x16">
+<link rel="apple-touch-icon" href="apple-touch-icon-180.png">
+<link rel="manifest" href="site.webmanifest">
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="./">Beauty <i>Exhibit</i></a>
+  <a class="brand" href="./"><img src="img/lockup-on-dark.svg" width="153" height="34" alt="Beauty Exhibit"></a>
   <a class="toplink" href="#about">About the images</a>
 </header>
 <div class="mast">
@@ -166,18 +171,23 @@ const decHTML = `<!doctype html>
 <meta property="og:image" content="${SITE}og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A Regency bonnet, a plumed lace hat and a 1920s cloche in a triangle above a lace fan and glove, hand-coloured on aged paper.">
+<meta property="og:image:alt" content="Beauty Exhibit: Beauty Year, guess when it was the look. Three empty gilt frames, one square, one oval and one arched, each holding a question mark above a year slider from 1790 to 1930, on cream.">
 <meta property="og:type" content="website">
 <script type="application/ld+json">${JSON.stringify(decLD)}</script>
 <meta name="theme-color" content="#1a1411">
 <link rel="preload" href="../fonts/bodoni.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../style.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='3' width='22' height='26' fill='%23c9a46a'/%3E%3Crect x='9' y='7' width='14' height='18' fill='%23c8203a'/%3E%3C/svg%3E">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="../favicon-16.png" type="image/png" sizes="16x16">
+<link rel="apple-touch-icon" href="../apple-touch-icon-180.png">
+<link rel="manifest" href="../site.webmanifest">
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="../">Beauty <i>Exhibit</i></a>
+  <a class="brand" href="../"><img src="../img/lockup-on-dark.svg" width="153" height="34" alt="Beauty Exhibit"></a>
   <a class="toplink" href="../">Play the game</a>
 </header>
 <main class="dec">
@@ -203,6 +213,7 @@ mkdirSync(join(out, 'fashion-plates-by-decade'), { recursive: true });
 writeFileSync(join(out, 'fashion-plates-by-decade/index.html'), decHTML);
 for (const f of ['style.css', 'app.js', 'logic.js']) copyFileSync(join(here, 'src', f), join(out, f));
 for (const f of readdirSync(join(here, 'src/fonts'))) copyFileSync(join(here, 'src/fonts', f), join(out, 'fonts', f));
+for (const f of readdirSync(join(here, 'src/brand'))) copyFileSync(join(here, 'src/brand', f), join(out, f));
 for (const f of readdirSync(join(here, 'src/img'))) copyFileSync(join(here, 'src/img', f), join(out, 'img', f));
 copyFileSync(join(here, 'src/img/og.jpg'), join(out, 'og.jpg'));
 writeFileSync(join(out, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE}sitemap.xml\n`);
