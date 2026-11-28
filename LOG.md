@@ -1,3 +1,10 @@
+# DONE 2026-11-28 12:50 PM CT (Gizmo): B1 home links to the painting bracket (commit 547efdc; Dash approved 12:30 PM CT)
+
+- One footer line, "Pick a favorite painting" -> /painting-bracket/, above the Wikimedia credit and the for-sale line. Below the fold at both widths. The for-sale footer stays. No other change to the home (hero, copy, nav).
+- Live: passtest-b1 PASS (390 prose 32, #piece 0.3593, inked 64.4%; 1280 prose 30, inked 69.3%; taps 48+). vqa 390 + 1280 viewed, PASS (LH 100 x4); official fold 50/46 unchanged; slopcheck ban 0, em dashes 0, Vale 4 (same as before), impeccable 0+0. golive-verify b1 --gate PASS (e2e 168/0). B3 e2e 42/42 (home now must link the bracket once, in the footer).
+- The B1 e2e for-sale check now selects the Afternic link (it assumed it was the first footer link) and asserts the bracket link.
+- Shots: /workspace/gizmo/shots/kits/b1/bracket-link/. Rollback: `git revert 547efdc`.
+
 # DONE 2026-11-25 5:21 PM CT (Gizmo): hero subtitle readable over the hat/fan art.
 
 The lede ("Five old fashion plates...") sat on the accessories at 390 and 1280. Fix (933a9ed): a CSS-mask quiet zone on `.mast-art` (same idea as ATL) so the art fades into the cream paper under the type; the lede stays in the title column on desktop (no 11.5rem indent onto the mid-row hats); a short cream cap plus a soft cream text halo. The frieze stays visible below and to the right. The lock button is still in the first screen (838 of 844 at 390; 749 of 800 at 1280).
