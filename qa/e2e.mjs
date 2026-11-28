@@ -249,6 +249,29 @@ for (const seedN of [987654, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]) {
 
 // robots.txt
 { const r = await (await fetch(base + 'robots.txt')).text(); ok(/Allow: \//.test(r) && /Sitemap:/.test(r), 'robots.txt allows all and names the sitemap'); }
+
+// brand kit (Ansel, 11/28): icons, header lockup, manifest, OG card, taps, hero floor
+{
+  const url = base; const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  const p = await ctx.newPage(); await p.goto(url, { waitUntil: 'networkidle' }); await p.waitForTimeout(1200);
+  const icons = await p.$$eval('link[rel~=icon], link[rel=apple-touch-icon], link[rel=manifest]', (l) => l.map((x) => new URL(x.href, location.href).href));
+  const codes = await p.evaluate((us) => Promise.all(us.map((u) => /\.ico$/.test(u) ? new Promise((r) => { const i = new Image(); i.onload = () => r(200); i.onerror = () => r(0); i.src = u + '?e2e=' + Date.now(); }) : fetch(u, { cache: 'no-store' }).then((r) => r.status))), icons);
+  ok(icons.length === 6 && codes.every((c) => c === 200), 'brand kit: favicon.ico, favicon.svg, 32 and 16 png, apple-touch-icon and manifest all resolve (' + icons.map((u, i) => u.split('/').pop() + ':' + codes[i]).join(' ') + ')');
+  const mf = await p.evaluate(async (u) => { const r = await fetch(u, { cache: 'no-store' }); return r.json(); }, icons.find((u) => /webmanifest/.test(u)));
+  ok(mf.name === 'Beauty Exhibit' && mf.icons.length === 2, 'brand kit: manifest names the site and lists the 192 and 512 icons');
+  const lg = await p.$eval('.brand img', (i) => ({ alt: i.alt, w: Math.round(i.getBoundingClientRect().width), h: Math.round(i.getBoundingClientRect().height), ok: i.complete && i.naturalWidth > 0 }));
+  ok(lg.alt === 'Beauty Exhibit' && lg.ok && lg.h >= 24, 'brand kit: header shows the lockup (alt Beauty Exhibit), loaded, 24px or taller ' + JSON.stringify(lg));
+  const nav = await p.evaluate((sel) => { const bar = document.querySelector(sel); const br = document.querySelector('.brand').getBoundingClientRect(); return { overflow: document.documentElement.scrollWidth > innerWidth, brandH: Math.round(br.height), barH: Math.round(bar.getBoundingClientRect().height) }; }, 'header.top');
+  ok(!nav.overflow && nav.brandH >= 48, 'brand kit: header has no sideways overflow at 390 and the brand tap target is 48px or taller ' + JSON.stringify(nav));
+  const og = await p.evaluate(async (u) => { const r = await fetch(u, { cache: 'no-store' }); const blob = await r.blob(); const bm = await createImageBitmap(blob); return { s: r.status, w: bm.width, h: bm.height, kb: Math.round(blob.size / 1024), alt: document.querySelector('meta[property="og:image:alt"]')?.content || '' }; }, await p.$eval('meta[property="og:image"]', (m) => m.content));
+  ok(og.s === 200 && og.w === 1200 && og.h === 630 && og.kb > 20 && /Beauty Year.*gilt frames/.test(og.alt), 'brand kit: og:image is the kit card (1200x630, over 20 KB) with its own alt ' + JSON.stringify(og));
+  const small = await p.evaluate(() => [...document.querySelectorAll('a,button,summary,select')].filter((x) => { const r = x.getBoundingClientRect(); return r.width > 0 && r.height > 0 && x.checkVisibility() && r.height < 48 && !x.closest('.cell,.cells'); }).map((x) => (x.textContent || '').trim().slice(0, 20) + ':' + Math.round(x.getBoundingClientRect().height)));
+  ok(small.length === 0, 'brand kit: no link, button or summary under 48px tall at 390 (outside the grid) ' + JSON.stringify(small));
+  const hr = await p.evaluate((sel) => { const r = document.querySelector(sel).getBoundingClientRect(); const vw = Math.max(0, Math.min(r.right, innerWidth) - Math.max(r.left, 0)), vh = Math.max(0, Math.min(r.bottom, innerHeight) - Math.max(r.top, 0)); return vw * vh / (innerWidth * innerHeight); }, '#piece');
+  ok(hr >= 0.29, 'brand kit: hero ' + hr.toFixed(3) + ' of the 390x844 fold (floor 0.29)');
+  await ctx.close();
+}
+
 await b.close();
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
