@@ -259,3 +259,16 @@ Odd inputs tested:
 - There is no daily mode.
 - On phone, the reveal scrolls the image partly off screen to show the answer card.
 - The score card PNG prints the github.io preview address.
+
+## 2026-11-28 ~10:10 AM CT (Gizmo): Ansel brand kit wired (commits 58528be site, 108a476 e2e; live)
+
+Kit: /workspace/ansel/b1-brand (DONE 11/27). Branch is `master`.
+- Header: kit `lockup-on-dark` (cropped, bg rect removed, 153x34, alt "Beauty Exhibit") replaces the "Beauty <i>Exhibit</i>" text on the home and /fashion-plates-by-decade/. Kit dark is the site header colour (#1A1411).
+- Icons: kit favicon set + site.webmanifest in `site-build/src/brand/` -> docs root (build.mjs copies `src/brand`); data-URI icon replaced on both pages; theme-color unchanged (matched).
+- OG: kit card as `src/img/og.jpg`. Alt: "Beauty Exhibit: Beauty Year, guess when it was the look. Three empty gilt frames, one square, one oval and one arched, each holding a question mark above a year slider from 1790 to 1930, on cream." (replaces the old description of the retired bonnet/fan art).
+- Taps: brand 25 -> 48, "About the images" 29 -> 48, footer for-sale link 26 -> 48, "All 168 images" summary 42 -> 48, year slider hit area 44 -> 48 (margin -2px so layout is the same).
+- Fold kept: header 58px as before (padding 5px + 48px brand), "Lock in my guess" bottom 838 -> 839 of 844, fold prose 32. Toy area `#piece` 0.2965 (same as before; note it was already under 0.35 as a single element, only `.room` and the masthead+plate stack pass). `#art` 0.1177 unchanged. For-sale footer kept.
+- e2e: 7 new "brand kit" asserts (qa/e2e.mjs, committed 108a476). Local patched golive 168/0; live 168/0; golive-verify b1 --gate PASS (LH 100x4, CLS 0, impeccable 1280/390 = 0). First golive-verify e2e run exited 1 and its built-in retry passed (the GOLIVE_MAP route shim also threw "Fetch response has been disposed" twice locally; a harness race, not a page failure).
+- visual-qa 390 + 1280 no issues; slopcheck: ban 0, em dashes 0, Vale 4, impeccable 0.
+- Shots (viewed): /workspace/gizmo/shots/kits/b1/ (before-, local-, live-fold, vqa/, vqa1280/).
+- Kit weak spot: 16px favicon B reads as "gold oval, light letter". Kit hero/ art not wired. Rollback: `git revert 58528be`.
