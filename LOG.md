@@ -272,3 +272,16 @@ Kit: /workspace/ansel/b1-brand (DONE 11/27). Branch is `master`.
 - visual-qa 390 + 1280 no issues; slopcheck: ban 0, em dashes 0, Vale 4, impeccable 0.
 - Shots (viewed): /workspace/gizmo/shots/kits/b1/ (before-, local-, live-fold, vqa/, vqa1280/).
 - Kit weak spot: 16px favicon B reads as "gold oval, light letter". Kit hero/ art not wired. Rollback: `git revert 58528be`.
+
+
+## 2026-11-28 ~10:40 AM CT (Gizmo): #piece raised to 0.359 at 390 (commit 7bfe4df, live)
+
+Dash order 10:15 AM CT, due 3 PM. Measure: one element's visible area in the first 390x844 viewport / 329160, no auto-scroll. Target #piece >= 0.35.
+
+- Before: #piece 0.2965 (350x278.9). The plate itself (#art) was 170x228. Lock in my guess sat at the bottom of the fold (839 of 844).
+- After: #piece 0.3593 (350x337.9). The plate is larger: #art 214x287, gold frame 238x311. Lock still in the fold (bottom 833.5). Fold prose 32. Taps still 48px or more (brand, lockup, About, slider, Lock, footer). For-sale footer kept. Header 58px unchanged. Desktop 1280 layout unchanged (mast 400px, plate --h 70vh).
+- How: at max-width 899px, #art --h 27vh -> 34vh; mast min-height 230 -> 175 and mast-copy padding-bottom 72 -> 44 so the taller plate could fit; guess gap and hint margins tightened slightly. No copy change.
+- e2e hero floor raised 0.29 -> 0.35. Live e2e 168/0. golive-verify b1 --gate PASS (LH 100x4, CLS 0). visual-qa 390 and 1280 no issues (vqa mobile LH 99/100/100/100, LCP 2.1 s, CLS 0). slopcheck: ban 0, em dashes 0, Vale 4, impeccable 0.
+- Passtest: no Shears passtest for B1, so /workspace/gizmo/qa/passtest-b1.js (adapted from atl-passtest.js). Live: exit 0. At 390: prose 32, #piece 0.3593, lockup loads, Lock in fold, 0 taps under 48.
+- Shots (viewed): /workspace/gizmo/shots/kits/b1/fix2/ (local- and live-fold at 390/1280, vqa/, vqa1280/).
+- Rollback: `git revert 7bfe4df`.
