@@ -15,7 +15,7 @@ const { ids } = JSON.parse(readFileSync(join(here, 'picks.json'), 'utf8'));
 
 // Display fixes only: plain punctuation (the page allows one em dash at most) and short dates/names. Links and ids stay AIC's.
 const TITLE = { 27992: 'A Sunday on La Grande Jatte, 1884' };
-const DATE = { 27992: '1884–86' };
+const DATE = { 27992: '1884-86' };
 const ARTIST = { 87479: 'El Greco' };
 const fail = (m) => { throw new Error(`paintings.json: ${m}`); };
 const P = data.paintings;
@@ -27,7 +27,7 @@ P.forEach((p, i) => {
   if (!p.title || !p.artist || !p.date) fail(`missing credit on ${p.id}`);
 });
 const clean = (s) => String(s).replace(/\s*[—–]\s*(?=\D)/g, ', ').replace(/\s+/g, ' ').trim();
-const W = P.map((p) => ({ id: p.id, title: TITLE[p.id] || p.title, artist: ARTIST[p.id] || p.artist, date: DATE[p.id] || p.date, link: p.link, w: p.w, h: p.h, alt: clean(p.alt || `${p.title} by ${p.artist}`) }));
+const W = P.map((p) => ({ id: p.id, title: TITLE[p.id] || p.title, artist: ARTIST[p.id] || p.artist, date: DATE[p.id] || String(p.date).replace(/[–—]/g, '-'), link: p.link, w: p.w, h: p.h, alt: clean(p.alt || `${p.title} by ${p.artist}`) }));
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const img = (p, cls, sizes, extra = '') => `<img class="${cls}" src="img/${p.id}-420.webp" srcset="img/${p.id}-420.webp 420w, img/${p.id}-843.webp 843w" sizes="${sizes}" width="${p.w}" height="${p.h}" alt="${esc(p.alt)}" decoding="async"${extra}>`;
 const a = W[0], b = W[1], m0 = mats(a, b);
@@ -110,11 +110,11 @@ const html = `<!doctype html>
     <h2 id="all-h">The 16 paintings</h2>
     <p>All sixteen are public domain at the Art Institute of Chicago, and the museum releases these images under CC0. Each line links to its page there.</p>
     <ul>${W.map((p) => `<li><a href="${p.link}">${esc(p.title)}</a>, ${esc(p.artist)}, ${esc(p.date)}</li>`).join('')}</ul>
-    <p>There is no vote count. Nothing you pick leaves this page except in a link you choose to share, and that link holds only your fifteen picks.</p>
+    <p>Your picks stay on this page. The share link stores your fifteen picks and nothing else.</p>
   </section>
 </main>
 <footer class="foot">
-  <p>Images: Art Institute of Chicago, CC0. Beauty Exhibit is a small game, not linked to the museum.</p>
+  <p>Images from the Art Institute of Chicago, CC0. Beauty Exhibit is a small game, not linked to the museum.</p>
   <p><a href="${AFTERNIC}">This domain is for sale.</a></p>
 </footer>
 <script type="application/json" id="works">${JSON.stringify(W).replace(/</g, '\\u003c')}</script>

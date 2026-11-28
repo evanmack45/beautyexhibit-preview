@@ -24,7 +24,7 @@ Web / museums:
 X (search_posts_all, last 6 months, "art bracket" / "painting bracket" / "museum madness" and bracket+painting+github): only noise (the 1994 game Museum Madness, latte-art brackets). No open-source painting bracket found.
 Best existing example: ArtHelper Art Madness (real paintings, a real bracket, clear round-by-round view).
 Where ours beats it: you finish the whole bracket yourself in about a minute, with no account and no waiting for rounds to close, and you leave with your own 1200x675 picture and a link that replays your exact 15 picks. No vote counts, so nothing to fake.
-Decision: build (vanilla JS, about 9 KB unminified); no library fits a one-match-at-a-time phone flow better than 60 lines of logic.
+Decision: build (vanilla JS, about 11 KB unminified); no library fits a one-match-at-a-time phone flow better than 60 lines of logic.
 
 ## Build
 - Source: b3/ (build-b3.mjs, src/bracket.js pure logic, src/b3.js, src/b3.css, og.jpg from make-og.mjs). site-build/build.mjs imports build-b3.mjs at the end so a B1 rebuild keeps the preview. B1 home output is byte-identical.
