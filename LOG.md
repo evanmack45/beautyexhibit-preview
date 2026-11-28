@@ -290,3 +290,11 @@ Dash order 10:15 AM CT, due 3 PM. Measure: one element's visible area in the fir
 - h1 is plain "Beauty Year"; /fashion-plates-by-decade/ h1 is plain "Fashion plates by decade". Deleted the `h1 i` and `.mast h1 i` gold rules from style.css. Commit 3b3590e on master.
 - Live: passtest-b1 PASS (390 prose 32, #piece 0.3593, inked 64.4%; 1280 prose 30, inked 69.3%). e2e 168/168. golive-verify --gate PASS (LH 100 x4). vqa 390 + gate1280 (home and plates page) viewed. slopcheck 0 findings.
 - Shots: /workspace/gizmo/shots/kits/b1/fix3/
+
+## Fix4 — Shears cut 11/28, /fashion-plates-by-decade/ (Sat 11/28 11:17 AM CT)
+- Lede is one line (15 words): "One credited plate from each decade, 1790s to 1930s, with the cue the game uses."
+- The 1790s plate is now a lead plate (li.dec-lead) that fills the first screen; the other 14 decades start below the fold.
+- Credit links: inline with 4 px padding inside 26 px lines (at least 24 px, license stays on the same line). Commits 276a8c0 + aef4c3b on master.
+- build.mjs also gained a guarded import of ../b3/build-b3.mjs (B3 preview build; it does nothing until b3/ is committed). B1 home output unchanged.
+- Live: passtest-b1-decade PASS (official fold words 45/48 at 390/1280, prose 32/32, lead plate 0.5132 at 390, inked 100%, 15/15 credit links >= 24 px and hit, h1 plain). passtest-b1 home PASS. e2e 168/168. golive-verify --gate PASS (LH 100 x4). vqa 390 + gate1280 viewed. slopcheck: ban 0, em dashes 0, Vale 6, impeccable 0+0.
+- Shots: /workspace/gizmo/shots/kits/b1/fix4/
