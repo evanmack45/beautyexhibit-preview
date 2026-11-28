@@ -285,3 +285,8 @@ Dash order 10:15 AM CT, due 3 PM. Measure: one element's visible area in the fir
 - Passtest: no Shears passtest for B1, so /workspace/gizmo/qa/passtest-b1.js (adapted from atl-passtest.js). Live: exit 0. At 390: prose 32, #piece 0.3593, lockup loads, Lock in fold, 0 taps under 48.
 - Shots (viewed): /workspace/gizmo/shots/kits/b1/fix2/ (local- and live-fold at 390/1280, vqa/, vqa1280/).
 - Rollback: `git revert 7bfe4df`.
+
+## Fix3 — Shears cut 11/28 (Sat 11/28 10:53 AM CT)
+- h1 is plain "Beauty Year"; /fashion-plates-by-decade/ h1 is plain "Fashion plates by decade". Deleted the `h1 i` and `.mast h1 i` gold rules from style.css. Commit 3b3590e on master.
+- Live: passtest-b1 PASS (390 prose 32, #piece 0.3593, inked 64.4%; 1280 prose 30, inked 69.3%). e2e 168/168. golive-verify --gate PASS (LH 100 x4). vqa 390 + gate1280 (home and plates page) viewed. slopcheck 0 findings.
+- Shots: /workspace/gizmo/shots/kits/b1/fix3/
