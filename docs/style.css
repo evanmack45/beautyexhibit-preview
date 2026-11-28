@@ -250,7 +250,8 @@ h1 { font: 600 44px/1 var(--display); margin: 0; letter-spacing: -0.01em; }
 .dec-y span { color: var(--mute); font-size: 14px; margin-left: 6px; }
 .dec-look { margin: 4px 0 6px !important; color: var(--cream); }
 .dec-cr { font-size: 14px; color: var(--mute); }
-.dec-cr a { display: inline-block; min-height: 24px; line-height: 24px; }
+.dec-cr { line-height: 26px; }
+.dec-cr a { padding: 4px 0; } /* inline citation, at least 24 px tall per line box; keeps ". CC0 1.0." on the same line */
 /* Lead plate: the first decade fills the first screen; the other decades start below the fold. */
 .dec-a { margin: 8px 0 12px; }
 .dec-list li.dec-lead { grid-template-columns: 1fr; gap: 10px; border-top: 0; padding-top: 0; min-height: calc(100vh - 150px); min-height: calc(100svh - 150px); align-content: start; }
