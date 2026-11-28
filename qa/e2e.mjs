@@ -47,7 +47,8 @@ for (const [w, h] of [[390, 844], [1280, 800]]) {
   const tag = `@${w}`, p = await page(w, h);
   await p.goto(base); await p.waitForTimeout(400);
   ok((await p.locator('meta[name=robots]').count()) === 0, `${tag} no noindex meta (the live site may be indexed)`);
-  ok((await p.getAttribute('.foot a', 'href')) === 'https://www.afternic.com/domain/beautyexhibit.com' && /for sale/.test(await p.textContent('.foot')), `${tag} for-sale footer link`);
+  ok((await p.getAttribute('.foot a[href*="afternic.com"]', 'href')) === 'https://www.afternic.com/domain/beautyexhibit.com' && /for sale/.test(await p.textContent('.foot')), `${tag} for-sale footer link`);
+  ok((await p.getAttribute('.foot a[href="painting-bracket/"]', 'href')) === 'painting-bracket/' && /Pick a favorite painting/.test(await p.textContent('.foot')), `${tag} footer links to the painting bracket`);
   ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${tag} no sideways scroll`);
   const lock = await p.locator('#lock').boundingBox();
   ok(lock && lock.y + lock.height <= h, `${tag} lock button in first screen (${Math.round(lock.y + lock.height)} of ${h})`);
