@@ -228,13 +228,15 @@ h1 i { color: var(--gold); font-style: normal; font-weight: 500; }
   .mast-copy { padding: 24px 20px 160px; }
 }
 @media (max-width: 899px) {
-  .mast { min-height: 230px; }
-  .mast-copy { padding: 16px 20px 88px; }
-  #art { --h: 27vh; }
+  .mast { min-height: 175px; }
+  .mast-copy { padding: 12px 20px 44px; }
+  #art { --h: 34vh; }
+  .guess { gap: 4px; }
+  .hint { margin: 0 0 2px; }
 }
 @media (max-width: 520px) {
   .still { width: 140px; }
-  .mast-copy { padding-bottom: 72px; }
+  .mast-copy { padding-bottom: 44px; }
 }
 
 /* ---------- /fashion-plates-by-decade/ ---------- */

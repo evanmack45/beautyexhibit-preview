@@ -268,7 +268,7 @@ for (const seedN of [987654, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]) {
   const small = await p.evaluate(() => [...document.querySelectorAll('a,button,summary,select')].filter((x) => { const r = x.getBoundingClientRect(); return r.width > 0 && r.height > 0 && x.checkVisibility() && r.height < 48 && !x.closest('.cell,.cells'); }).map((x) => (x.textContent || '').trim().slice(0, 20) + ':' + Math.round(x.getBoundingClientRect().height)));
   ok(small.length === 0, 'brand kit: no link, button or summary under 48px tall at 390 (outside the grid) ' + JSON.stringify(small));
   const hr = await p.evaluate((sel) => { const r = document.querySelector(sel).getBoundingClientRect(); const vw = Math.max(0, Math.min(r.right, innerWidth) - Math.max(r.left, 0)), vh = Math.max(0, Math.min(r.bottom, innerHeight) - Math.max(r.top, 0)); return vw * vh / (innerWidth * innerHeight); }, '#piece');
-  ok(hr >= 0.29, 'brand kit: hero ' + hr.toFixed(3) + ' of the 390x844 fold (floor 0.29)');
+  ok(hr >= 0.35, 'brand kit: hero ' + hr.toFixed(3) + ' of the 390x844 fold (floor 0.35)');
   await ctx.close();
 }
 
