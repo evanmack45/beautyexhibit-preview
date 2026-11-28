@@ -62,7 +62,8 @@ let pass = 0, fail = 0; const ok = (c, m) => { if (c) { pass++; console.log('PAS
   ok(meta.sale && meta.all === 16, 'for-sale footer and all 16 credits present');
   const ogr = await c.request.get(meta.og.replace('https://beautyexhibit.com', origin)); ok(ogr.ok() && /image\/jpeg/.test(ogr.headers()['content-type']), 'og:image resolves');
   const sm = await (await c.request.get(origin + '/sitemap.xml')).text(); ok(sm.includes('https://beautyexhibit.com/painting-bracket/') && /painting-bracket\/<\/loc><lastmod>/.test(sm) && !/painting-bracket-preview/.test(sm), 'sitemap lists /painting-bracket/ with lastmod and omits the preview');
-  for (const u of ['/', '/fashion-plates-by-decade/']) { const t = await (await c.request.get(origin + u)).text(); ok(!/painting-bracket/.test(t), `${u} does not link to the bracket`); }
+  { const t = await (await c.request.get(origin + '/')).text(); const m = t.match(/<a [^>]*href="painting-bracket\/"[^>]*>([^<]*)<\/a>/g) || []; ok(m.length === 1 && />Pick a favorite painting</.test(m[0]) && /<footer[\s\S]*painting-bracket\/[\s\S]*This domain is for sale/.test(t), '/ links to the bracket once, in the footer, above the for-sale line'); }
+  { const t = await (await c.request.get(origin + '/fashion-plates-by-decade/')).text(); ok(!/painting-bracket/.test(t), '/fashion-plates-by-decade/ does not link to the bracket'); }
     // Old preview #r= links must land on the live URL and restore the result.
   { const picks = 'abbabaabbbaabab'; const champ = W[logic.resolve(picks).champion];
     const p = await page(origin + '/painting-bracket-preview/#r=' + picks);
