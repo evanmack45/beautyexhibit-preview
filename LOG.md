@@ -306,3 +306,11 @@ Dash order 10:15 AM CT, due 3 PM. Measure: one element's visible area in the fir
 - HEAD 94a2665 (first preview eca6f95). Hook: "Sixteen paintings, two at a time, until one champion is left."
 - Gates: passtest-b3 PASS (prose 20/20, toy 0.7242, inked 98.5%). e2e 40/40. Share path recchecked live (download 1200x675 PNG, link restores the credited champion). vqa 390+1280 viewed and PASS. slopcheck ban 0, Vale 0. golive on the B1 home PASS.
 - Notes, prior art, shot paths: /workspace/gizmo/new-toy.md and /workspace/gizmo/shots/new-toy/b3/.
+
+## B3 painting bracket promoted (Sat 11/28 12:23 PM CT)
+- Live: https://beautyexhibit.com/painting-bracket/ (commit b8fdef8 on master). Canonical, og:url and og:image point at that URL. No robots noindex. Sitemap lists it with lastmod 2026-11-28. The B1 home is otherwise untouched; no new home or decade-page links.
+- /painting-bracket-preview/ is now a noindex, nofollow document that `location.replace`s to `/painting-bracket/` plus the current hash, so old `#r=` links still restore the result.
+- Hook in /workspace/gizmo/new-toy.md is now "Sixteen paintings from the Art Institute of Chicago." That is the first sentence of the live lede, word for word (8 words). The full lede is 14 words, over the original 12-word hook cap, so the first sentence was used rather than a line invented for the toy file.
+- 1280 tighten in the same commit: gap under the Back row about 151 px to 56 px, by widening the desktop pair (room 1240, pair up to 1200). `#duel` min-height kept. 390 unchanged (prose 20, toy 0.7242, inked 98.5%). 1280 hero rose to 0.7875 of 1280×800 (passtest 2.4499); prose 20; inked 98.2%; taps still 48 px or more.
+- Live gates: passtest-b3 PASS; e2e 42/42 (40 plus preview `#r=` redirect and restore, plus preview stays noindex); visual-qa 390 and 1280 viewed, PASS, LH 99/100/100/100; slopcheck ban 0, Vale 0, impeccable 0+0; golive-verify b1 --gate PASS (e2e 168/0, LH 100 x4, CLS 0, LCP 1.4 s).
+- 1200x675 mid-payoff re-rendered because the desktop layout widened: /workspace/gizmo/shots/new-toy/b3/curation-1200x675-payoff.png

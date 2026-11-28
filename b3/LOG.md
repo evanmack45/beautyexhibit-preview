@@ -1,7 +1,7 @@
 # B3 painting bracket: LOG
 Brief: /workspace/gizmo/b3/BRIEF.md (copy here: b3/BRIEF.md). Author Dash, Sat 11/28 10:35 AM CT; the brief is the start-rule GO.
 Assignment: Dash BOARD.md row "B3 'Fat Bear Week for paintings' bracket on beautyexhibit.com", owner Gizmo, due Sun 11/29 6 PM CT.
-Preview (noindex, unlinked, not in sitemap): https://beautyexhibit.com/painting-bracket-preview/ ; canonical and planned final URL: https://beautyexhibit.com/painting-bracket/ . No promotion until Shears PASS.
+Live: https://beautyexhibit.com/painting-bracket/ (promoted Sat 11/28 12:23 PM CT, commit b8fdef8). The old preview path is a noindex hash-preserving redirect.
 
 ## Data
 - 16 public-domain paintings from the Art Institute of Chicago API (api.artic.edu, no key). Ids in picks.json, in bracket order.
@@ -27,9 +27,12 @@ Where ours beats it: you finish the whole bracket yourself in about a minute, wi
 Decision: build (vanilla JS, about 11 KB unminified); no library fits a one-match-at-a-time phone flow better than 60 lines of logic.
 
 ## Build
-- Source: b3/ (build-b3.mjs, src/bracket.js pure logic, src/b3.js, src/b3.css, og.jpg from make-og.mjs). site-build/build.mjs imports build-b3.mjs at the end so a B1 rebuild keeps the preview. B1 home output is byte-identical.
+- Source: b3/ (build-b3.mjs, src/bracket.js pure logic, src/b3.js, src/b3.css, og.jpg from make-og.mjs). site-build/build.mjs imports build-b3.mjs at the end so a B1 rebuild keeps the live page and the preview redirect. B1 home HTML is unchanged; the sitemap gained the live URL with lastmod 2026-11-28.
 - Share: canvas 1200x675 (champion in a gold frame, title, artist, date, the four it beat), Save image downloads my-painting-bracket.png; Copy link copies .../#r=<15 a/b picks>; a valid link restores the result with a "came from a shared link" note; anything else starts a fresh bracket.
 - Phones: two landscape paintings stack; a portrait pair sits side by side; mat shape follows the pair so paintings fill the cards.
 
 ## Ship notes (Sat 11/28 12:01 PM CT)
 HEAD 94a2665. Hook and full gate list: /workspace/gizmo/new-toy.md. Share path recchecked live: Save image downloads my-painting-bracket.png (1200x675), Copy link restores the credited champion. Visual fixes after first vqa pass: AIC links min-width 24 px (e0783e8); list comma stays with the title (94a2665).
+
+## Promoted (Sat 11/28 12:23 PM CT)
+HEAD b8fdef8. Live at https://beautyexhibit.com/painting-bracket/. Hook (first sentence of the live lede, word for word): "Sixteen paintings from the Art Institute of Chicago." Preview path is a noindex redirect that keeps the hash. 1280 gap under Back tightened 151 px to 56 px without regressing fold prose, the 390 hero, taps, or inked. Live gates in /workspace/gizmo/new-toy.md: passtest-b3 PASS, e2e 42/42 (includes preview `#r=` restore), vqa 390+1280 viewed, slopcheck clean, golive-verify b1 --gate PASS. 1200x675: /workspace/gizmo/shots/new-toy/b3/curation-1200x675-payoff.png
