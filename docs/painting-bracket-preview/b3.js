@@ -22,7 +22,7 @@ function showMatch(res) {
     c.querySelector('.pick').setAttribute('aria-label', `Keep ${p.title}`);
     c.querySelector('.t').textContent = p.title;
     c.querySelector('.by').innerHTML = `${esc(p.artist)}, ${esc(p.date)}. <a href="${p.link}">AIC</a>`;
-    c.classList.remove('won', 'lost');
+    c.style.transition = 'none'; c.classList.remove('won', 'lost'); void c.offsetWidth; c.style.transition = '';
   });
   dots.forEach((d, i) => d.classList.toggle('on', i < picks.length));
   undo.disabled = picks.length === 0;
