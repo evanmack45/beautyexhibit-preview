@@ -75,7 +75,7 @@ const html = `<!doctype html>
 <div class="mast">
   <img class="mast-art" src="img/hero.webp" srcset="img/hero-800.webp 800w, img/hero.webp 1280w, img/hero-1920.webp 1920w" sizes="100vw" width="1280" height="714" alt="A hand-coloured procession of period accessories: turban, bonnet, gloves, fan, parasol, feathered hats, cloche and beret on aged paper." fetchpriority="high" decoding="async">
   <div class="mast-copy">
-    <h1>Beauty <i>Year</i></h1>
+    <h1>Beauty Year</h1>
     <p class="lede">Five old fashion plates, one from each era between the 1790s and the 1930s. Guess the year each one came out.</p>
     <p class="friend" id="friend-top" hidden></p>
   </div>
@@ -191,7 +191,7 @@ const decHTML = `<!doctype html>
   <a class="toplink" href="../">Play the game</a>
 </header>
 <main class="dec">
-  <h1>Fashion plates by <i>decade</i></h1>
+  <h1>Fashion plates by decade</h1>
   <p class="dec-a" id="dec-answer">${decAnswer}</p>
   <ol class="dec-list" id="dec-list">
 ${decRows.map(({ d, r }, i) => `    <li><a class="dec-img" href="${esc(r.source)}"><img src="../img/${r.id}.webp" width="${r.w}" height="${r.h}" alt="${esc(r.look)}" ${i < 2 ? '' : 'loading="lazy" '}decoding="async"></a><div><p class="dec-y"><b>${d}s</b> <span>${r.year}</span></p><p class="dec-look">${esc(r.look)}</p><p class="dec-cr"><a href="${esc(r.source)}">${credit(r)}</a>. ${esc(r.license)}.</p></div></li>`).join('\n')}
