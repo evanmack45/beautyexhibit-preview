@@ -155,7 +155,7 @@ const decades = [...new Set(images.map((r) => Math.floor(r.year / 10) * 10))].so
 const pickFor = (dec) => images.filter((r) => !r.legacyOnly && Math.floor(r.year / 10) * 10 === dec).sort((a, b) => Math.abs(a.year - (dec + 5)) - Math.abs(b.year - (dec + 5)) || String(a.id).localeCompare(String(b.id)))[0];
 const decRows = decades.map((d) => ({ d, r: pickFor(d) }));
 if (decRows.some((x) => !x.r || !x.r.look || !x.r.source || !x.r.license)) throw new Error('a decade has no creditable plate');
-const decAnswer = `Look at the waist, the sleeves and the hat, then check the year. Below is one plate from each decade, ${decades[0]}s to ${decades.at(-1)}s, with the cue the game gives for it and its credit.`;
+const decAnswer = `One credited plate from each decade, ${decades[0]}s to ${decades.at(-1)}s, with the cue the game uses.`;
 const decLD = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Fashion plates by decade, 1790s to 1930s', url: SITE + 'fashion-plates-by-decade/', description: decAnswer, isPartOf: { '@type': 'WebSite', name: 'Beauty Exhibit', url: SITE }, mainEntity: { '@type': 'ItemList', numberOfItems: decRows.length, itemListElement: decRows.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.r.title, url: x.r.source })) } };
 const decHTML = `<!doctype html>
 <html lang="en">
@@ -194,7 +194,7 @@ const decHTML = `<!doctype html>
   <h1>Fashion plates by decade</h1>
   <p class="dec-a" id="dec-answer">${decAnswer}</p>
   <ol class="dec-list" id="dec-list">
-${decRows.map(({ d, r }, i) => `    <li><a class="dec-img" href="${esc(r.source)}"><img src="../img/${r.id}.webp" width="${r.w}" height="${r.h}" alt="${esc(r.look)}" ${i < 2 ? '' : 'loading="lazy" '}decoding="async"></a><div><p class="dec-y"><b>${d}s</b> <span>${r.year}</span></p><p class="dec-look">${esc(r.look)}</p><p class="dec-cr"><a href="${esc(r.source)}">${credit(r)}</a>. ${esc(r.license)}.</p></div></li>`).join('\n')}
+${decRows.map(({ d, r }, i) => `    <li${i === 0 ? ' class="dec-lead"' : ''}><a class="dec-img" href="${esc(r.source)}"><img src="../img/${r.id}.webp" width="${r.w}" height="${r.h}" alt="${esc(r.look)}" ${i === 0 ? 'fetchpriority="high" ' : i < 2 ? '' : 'loading="lazy" '}decoding="async"></a><div><p class="dec-y"><b>${d}s</b> <span>${r.year}</span></p><p class="dec-look">${esc(r.look)}</p><p class="dec-cr"><a href="${esc(r.source)}">${credit(r)}</a>. ${esc(r.license)}.</p></div></li>`).join('\n')}
   </ol>
   <p><a class="btn hot dec-go" href="../">Guess the year of five plates</a></p>
 </main>
@@ -221,3 +221,6 @@ writeFileSync(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\
 writeFileSync(join(out, 'CNAME'), 'beautyexhibit.com\n');
 writeFileSync(join(out, '.nojekyll'), '');
 console.log(`built ${out}: ${images.length} images (${JSON.stringify(byLicense)}), per era ${perEra}, default seed ${DEFAULT_SEED}`);
+
+// B3 painting bracket preview (Dash brief /workspace/gizmo/b3/BRIEF.md). Writes only docs/painting-bracket-preview/.
+if (existsSync(join(here, '../b3/build-b3.mjs'))) await import('../b3/build-b3.mjs');
