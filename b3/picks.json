@@ -1,0 +1,4 @@
+{
+  "note": "Bracket order. Matches pair index 0-1, 2-3, ... Each id is an Art Institute of Chicago artwork id (api.artic.edu). fetch-aic.mjs refuses any work whose is_public_domain is not true.",
+  "ids": [28560, 111436, 20684, 27992, 16568, 64818, 80607, 95998, 111442, 14655, 61128, 25865, 87479, 8991, 109819, 154235]
+}

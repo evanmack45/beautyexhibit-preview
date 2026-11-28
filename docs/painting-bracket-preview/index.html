@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://beautyexhibit.com/painting-bracket/">
+<title>Painting bracket: sixteen paintings, one keeper</title>
+<meta name="description" content="Sixteen public-domain paintings from the Art Institute of Chicago, two at a time. Keep one each time and end with your champion and a picture of your bracket.">
+<meta property="og:title" content="Painting bracket">
+<meta property="og:description" content="Sixteen paintings from the Art Institute of Chicago. Keep one of two, fifteen times.">
+<meta property="og:url" content="https://beautyexhibit.com/painting-bracket/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://beautyexhibit.com/painting-bracket-preview/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Eight of the sixteen paintings in gold frames: The Bedroom, The Basket of Apples, Paris Street; Rainy Day, A Sunday on La Grande Jatte, Water Lilies, Stacks of Wheat, a Van Gogh self-portrait and Rembrandt's Old Man with a Gold Chain.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1a1411">
+<link rel="preload" href="../fonts/bodoni.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="b3.css">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon-180.png">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../"><img src="../img/lockup-on-dark.svg" width="153" height="34" alt="Beauty Exhibit"></a>
+  <a class="toplink" href="#all">The 16 paintings</a>
+</header>
+<main class="room">
+  <div class="head">
+    <h1>Painting bracket</h1>
+    <p class="lede" id="lede">Sixteen paintings from the Art Institute of Chicago. Tap the one you would keep.</p>
+  </div>
+  <section class="duel" id="duel" aria-label="Current match">
+    <p class="round" id="round" aria-live="polite">Round of 16, match 1 of 8</p>
+    <div class="pair stack" id="pair" style="--arm:1.000;--ard:1.265">
+    <div class="card">
+      <button class="pick" type="button" data-side="0" aria-label="Keep The Bedroom"><span class="mat"><img class="art" src="img/28560-420.webp" srcset="img/28560-420.webp 420w, img/28560-843.webp 843w" sizes="(min-width: 900px) 460px, 92vw" width="843" height="660" alt="Painting of bedroom, blue walls, green window, tan bed, red bedding." decoding="async" fetchpriority="high"></span></button>
+      <div class="cap"><span class="t">The Bedroom</span> <span class="by">Vincent van Gogh, 1889. <a href="https://www.artic.edu/artworks/28560">AIC</a></span></div>
+    </div>
+    <div class="card">
+      <button class="pick" type="button" data-side="1" aria-label="Keep The Basket of Apples"><span class="mat"><img class="art" src="img/111436-420.webp" srcset="img/111436-420.webp 420w, img/111436-843.webp 843w" sizes="(min-width: 900px) 460px, 92vw" width="843" height="673" alt="Painting of a basket of green and red-yellow apples spilling over into a white cloth placed on a wooden table, with a dark green bottle and a plate of pale biscuits behind." decoding="async" fetchpriority="high"></span></button>
+      <div class="cap"><span class="t">The Basket of Apples</span> <span class="by">Paul Cezanne, c. 1893. <a href="https://www.artic.edu/artworks/111436">AIC</a></span></div>
+    </div>
+    </div>
+    <div class="ctl">
+      <button class="btn ghost" id="undo" type="button" disabled>Back</button>
+      <ol class="dots" id="dots" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ol>
+    </div>
+  </section>
+  <section class="result" id="result" hidden aria-labelledby="champ-h">
+    <div class="champ">
+      <span class="mat big" id="champ-mat"></span>
+      <div class="champ-copy">
+        <h2 id="champ-h">Your champion</h2>
+        <p class="champ-t" id="champ-t"></p>
+        <p class="champ-by" id="champ-by"></p>
+        <p class="from" id="from" hidden>This bracket came from a shared link.</p>
+        <div class="acts">
+          <button class="btn" id="save" type="button">Save image</button>
+          <button class="btn ghost" id="copy" type="button">Copy link</button>
+          <button class="btn ghost" id="again" type="button">Play again</button>
+        </div>
+        <p class="note" id="note" aria-live="polite"></p>
+      </div>
+    </div>
+    <figure class="share">
+      <img id="card" width="1200" height="675" alt="">
+      <figcaption>The picture your Save image button makes.</figcaption>
+    </figure>
+    <h2 class="path-h">Your bracket, round by round</h2>
+    <ol class="path" id="path"></ol>
+  </section>
+  <section class="all" id="all" aria-labelledby="all-h">
+    <h2 id="all-h">The 16 paintings</h2>
+    <p>All sixteen are public domain at the Art Institute of Chicago, and the museum releases these images under CC0. Each line links to its page there.</p>
+    <ul><li><a href="https://www.artic.edu/artworks/28560">The Bedroom</a>, Vincent van Gogh, 1889</li><li><a href="https://www.artic.edu/artworks/111436">The Basket of Apples</a>, Paul Cezanne, c. 1893</li><li><a href="https://www.artic.edu/artworks/20684">Paris Street; Rainy Day</a>, Gustave Caillebotte, 1877</li><li><a href="https://www.artic.edu/artworks/27992">A Sunday on La Grande Jatte, 1884</a>, Georges Seurat, 1884–86</li><li><a href="https://www.artic.edu/artworks/16568">Water Lilies</a>, Claude Monet, 1906</li><li><a href="https://www.artic.edu/artworks/64818">Stacks of Wheat (End of Summer)</a>, Claude Monet, 1890–91</li><li><a href="https://www.artic.edu/artworks/80607">Self-Portrait</a>, Vincent van Gogh, 1887</li><li><a href="https://www.artic.edu/artworks/95998">Old Man with a Gold Chain</a>, Rembrandt van Rijn, 1631</li><li><a href="https://www.artic.edu/artworks/111442">The Child's Bath</a>, Mary Cassatt, 1893</li><li><a href="https://www.artic.edu/artworks/14655">Two Sisters (On the Terrace)</a>, Pierre-Auguste Renoir, 1881</li><li><a href="https://www.artic.edu/artworks/61128">At the Moulin Rouge</a>, Henri de Toulouse-Lautrec, 1892–95</li><li><a href="https://www.artic.edu/artworks/25865">The Herring Net</a>, Winslow Homer, 1885</li><li><a href="https://www.artic.edu/artworks/87479">The Assumption of the Virgin</a>, El Greco, 1577–79</li><li><a href="https://www.artic.edu/artworks/8991">Improvisation No. 30 (Cannons)</a>, Vasily Kandinsky, 1913</li><li><a href="https://www.artic.edu/artworks/109819">Lozenge Composition with Yellow, Black, Blue, Red, and Gray</a>, Piet Mondrian, 1921</li><li><a href="https://www.artic.edu/artworks/154235">The Girl by the Window</a>, Edvard Munch, 1893</li></ul>
+    <p>There is no vote count. Nothing you pick leaves this page except in a link you choose to share, and that link holds only your fifteen picks.</p>
+  </section>
+</main>
+<footer class="foot">
+  <p>Images: Art Institute of Chicago, CC0. Beauty Exhibit is a small game, not linked to the museum.</p>
+  <p><a href="https://www.afternic.com/domain/beautyexhibit.com">This domain is for sale.</a></p>
+</footer>
+<script type="application/json" id="works">[{"id":28560,"title":"The Bedroom","artist":"Vincent van Gogh","date":"1889","link":"https://www.artic.edu/artworks/28560","w":843,"h":660,"alt":"Painting of bedroom, blue walls, green window, tan bed, red bedding."},{"id":111436,"title":"The Basket of Apples","artist":"Paul Cezanne","date":"c. 1893","link":"https://www.artic.edu/artworks/111436","w":843,"h":673,"alt":"Painting of a basket of green and red-yellow apples spilling over into a white cloth placed on a wooden table, with a dark green bottle and a plate of pale biscuits behind."},{"id":20684,"title":"Paris Street; Rainy Day","artist":"Gustave Caillebotte","date":"1877","link":"https://www.artic.edu/artworks/20684","w":843,"h":655,"alt":"Life-size painting of an urban scene in Paris. A man in a top hat holding an umbrella and a woman in a long fashionable dark dress walk arm in arm toward the viewer as other city dwellers with umbrellas walk in various directions across cobblestone roads and sidewalks."},{"id":27992,"title":"A Sunday on La Grande Jatte, 1884","artist":"Georges Seurat","date":"1884–86","link":"https://www.artic.edu/artworks/27992","w":843,"h":565,"alt":"Large painting of people in a crowded park, brushstrokes are dots."},{"id":16568,"title":"Water Lilies","artist":"Claude Monet","date":"1906","link":"https://www.artic.edu/artworks/16568","w":843,"h":809,"alt":"Painting of a pond seen up close spotted with thickly painted pink and white water lilies and a shadow across the top third of the picture."},{"id":64818,"title":"Stacks of Wheat (End of Summer)","artist":"Claude Monet","date":"1890–91","link":"https://www.artic.edu/artworks/64818","w":843,"h":498,"alt":"Painting composed of short, dense brushstrokes depicts two domed stacks of wheat that cast long shadows on a field. The angled light indicates either a rising or setting sun."},{"id":80607,"title":"Self-Portrait","artist":"Vincent van Gogh","date":"1887","link":"https://www.artic.edu/artworks/80607","w":843,"h":1074,"alt":"Painting of a red-haired, bearded man with light skin, painted in short brushstrokes and multicolored dots. The background is likewise a mass of small, closely spaced colored dots, these in green, blue, and red-orange."},{"id":95998,"title":"Old Man with a Gold Chain","artist":"Rembrandt van Rijn","date":"1631","link":"https://www.artic.edu/artworks/95998","w":843,"h":918,"alt":"Portrait of man wearing voluminous black cloak, feathered hat, and gold medallion."},{"id":111442,"title":"The Child's Bath","artist":"Mary Cassatt","date":"1893","link":"https://www.artic.edu/artworks/111442","w":843,"h":1279,"alt":"Painting of mother in blue, purple, and green-stripped dress washing child's feet."},{"id":14655,"title":"Two Sisters (On the Terrace)","artist":"Pierre-Auguste Renoir","date":"1881","link":"https://www.artic.edu/artworks/14655","w":843,"h":1046,"alt":"Impressionist painting of two girls on balcony, bright flower hat, knitting basket."},{"id":61128,"title":"At the Moulin Rouge","artist":"Henri de Toulouse-Lautrec","date":"1892–95","link":"https://www.artic.edu/artworks/61128","w":843,"h":736,"alt":"Painting, heavy in tones of blue-green and burnt orange, depicting a bar scene at night. The men wear top hats and many are bearded; the women are dressed in voluminous gowns and decorative hats. Five people converse in the center of the composition and a woman with a green face dominates the right foreground."},{"id":25865,"title":"The Herring Net","artist":"Winslow Homer","date":"1885","link":"https://www.artic.edu/artworks/25865","w":843,"h":518,"alt":"Painting of two fishermen in small wooden boat on rocky seas."},{"id":87479,"title":"The Assumption of the Virgin","artist":"El Greco","date":"1577–79","link":"https://www.artic.edu/artworks/87479","w":843,"h":1612,"alt":"Painting of the Virgin Mary ascending to heaven amongst multitude of angels."},{"id":8991,"title":"Improvisation No. 30 (Cannons)","artist":"Vasily Kandinsky","date":"1913","link":"https://www.artic.edu/artworks/8991","w":843,"h":847,"alt":"Abstract painting in various bright colors, yellow, blue, red, green, orange, pink, with lines indicating building-like structures as well as canons in the lower right corner."},{"id":109819,"title":"Lozenge Composition with Yellow, Black, Blue, Red, and Gray","artist":"Piet Mondrian","date":"1921","link":"https://www.artic.edu/artworks/109819","w":843,"h":843,"alt":"A square white tile, rotated 90 degrees, crossed by black lines intersecting at 90-degree angles. A few of the shapes thus formed, some partial squares, some rectangles, are colored in a single shade of yellow, blue, black, or red."},{"id":154235,"title":"The Girl by the Window","artist":"Edvard Munch","date":"1893","link":"https://www.artic.edu/artworks/154235","w":843,"h":1246,"alt":"Loosely painted scene of a brown-haired girl in her nightgown standing in a dark room, gazing out a window into a brighter night, her face unseen and her hand drawing back the pale curtain. Light blues and pink whites dominate the girl and the window, while deep browns, blues, and greens color the darkened portions of her room."}]</script>
+<script type="module" src="b3.js"></script>
+</body>
+</html>
