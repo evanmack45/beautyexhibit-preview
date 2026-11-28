@@ -298,3 +298,11 @@ Dash order 10:15 AM CT, due 3 PM. Measure: one element's visible area in the fir
 - build.mjs also gained a guarded import of ../b3/build-b3.mjs (B3 preview build; it does nothing until b3/ is committed). B1 home output unchanged.
 - Live: passtest-b1-decade PASS (official fold words 45/48 at 390/1280, prose 32/32, lead plate 0.5132 at 390, inked 100%, 15/15 credit links >= 24 px and hit, h1 plain). passtest-b1 home PASS. e2e 168/168. golive-verify --gate PASS (LH 100 x4). vqa 390 + gate1280 viewed. slopcheck: ban 0, em dashes 0, Vale 6, impeccable 0+0.
 - Shots: /workspace/gizmo/shots/kits/b1/fix4/
+
+## B3 painting bracket preview (Sat 11/28 12:01 PM CT)
+- Brief /workspace/gizmo/b3/BRIEF.md; Dash assignment, owner Gizmo, due Sun 11/29 6 PM CT.
+- Live noindex preview: https://beautyexhibit.com/painting-bracket-preview/ (canonical https://beautyexhibit.com/painting-bracket/). Not in the sitemap, unlinked from home and from /fashion-plates-by-decade/. B1 home untouched. For-sale footer kept.
+- 16 AIC public-domain paintings, fetched once at build time, self-hosted. Each work is credited and linked. Client-side 1200x675 share image and a #r= link that restores the result. No vote tallies.
+- HEAD 94a2665 (first preview eca6f95). Hook: "Sixteen paintings, two at a time, until one champion is left."
+- Gates: passtest-b3 PASS (prose 20/20, toy 0.7242, inked 98.5%). e2e 40/40. Share path recchecked live (download 1200x675 PNG, link restores the credited champion). vqa 390+1280 viewed and PASS. slopcheck ban 0, Vale 0. golive on the B1 home PASS.
+- Notes, prior art, shot paths: /workspace/gizmo/new-toy.md and /workspace/gizmo/shots/new-toy/b3/.

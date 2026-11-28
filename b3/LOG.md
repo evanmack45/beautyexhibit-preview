@@ -30,3 +30,6 @@ Decision: build (vanilla JS, about 11 KB unminified); no library fits a one-matc
 - Source: b3/ (build-b3.mjs, src/bracket.js pure logic, src/b3.js, src/b3.css, og.jpg from make-og.mjs). site-build/build.mjs imports build-b3.mjs at the end so a B1 rebuild keeps the preview. B1 home output is byte-identical.
 - Share: canvas 1200x675 (champion in a gold frame, title, artist, date, the four it beat), Save image downloads my-painting-bracket.png; Copy link copies .../#r=<15 a/b picks>; a valid link restores the result with a "came from a shared link" note; anything else starts a fresh bracket.
 - Phones: two landscape paintings stack; a portrait pair sits side by side; mat shape follows the pair so paintings fill the cards.
+
+## Ship notes (Sat 11/28 12:01 PM CT)
+HEAD 94a2665. Hook and full gate list: /workspace/gizmo/new-toy.md. Share path recchecked live: Save image downloads my-painting-bracket.png (1200x675), Copy link restores the credited champion. Visual fixes after first vqa pass: AIC links min-width 24 px (e0783e8); list comma stays with the title (94a2665).
